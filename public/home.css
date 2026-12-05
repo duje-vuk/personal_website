@@ -100,13 +100,17 @@ a { color: var(--accent); }
 
 /* Header */
 .profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
     text-align: center;
     padding-bottom: 2rem;
     border-bottom: 1px solid var(--line);
 }
 
 .profile h1 {
-    margin-top: 1.25rem;
+    margin-top: 0;
     font-size: 2.4rem;
     line-height: 1.15;
     letter-spacing: -0.01em;
@@ -146,8 +150,8 @@ a { color: var(--accent); }
     height: 160px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--seal-ring);
 }
+.seal-right .hero-seal { transform: scaleX(-1); }
 
 
 
@@ -212,6 +216,20 @@ h2 {
     line-height: 1.35;
 }
 .entry h3 span { margin-left: auto; text-align: right; font-weight: 400; color: var(--muted); }
+.entry h3 .org { display: inline-flex; align-items: center; }
+.entry h3 .org-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.15em;
+    margin-left: 0.4em;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+.entry h3 .org-logo:hover { transform: scale(1.15); }
+.entry h3 .org-logo img { width: 100%; height: 100%; display: block; }
+.entry h3 .org-logo.emoji span { margin: 0; font-size: 1.05em; line-height: 1; color: initial; }
 .entry a {
     color: inherit;
     text-decoration: underline;
@@ -317,7 +335,9 @@ footer {
 @media (max-width: 680px) {
     body { padding: 1rem 0.75rem; }
     .card { padding: 3.5rem 1.4rem 2rem; border-radius: 16px; }
+    .profile { gap: 0.75rem; }
     .profile h1 { font-size: 2rem; }
+    .hero-seal { width: 4.5rem; height: 4.5rem; }
     .projects { grid-template-columns: 1fr; }
 }
 
@@ -349,7 +369,7 @@ footer {
     /* Masthead */
     .profile {
         display: grid;
-        grid-template-columns: auto auto;
+        grid-template-columns: auto auto auto;
         justify-content: center;
         align-items: center;
         column-gap: 1.5rem;
