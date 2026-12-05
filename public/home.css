@@ -217,19 +217,27 @@ h2 {
 }
 .entry h3 span { margin-left: auto; text-align: right; font-weight: 400; color: var(--muted); }
 .entry h3 .org { display: inline-flex; align-items: center; }
-.entry h3 .org-logo {
+.entry h3 .org-link { display: inline-flex; align-items: center; text-decoration: none; }
+.entry h3 .org span { margin: 0; }
+.entry h3 .org-name {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s;
+}
+.entry h3 .org-link:hover .org-name { text-decoration-color: var(--accent); }
+.entry h3 .org .org-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 1.15em;
     height: 1.15em;
     margin-left: 0.4em;
-    text-decoration: none;
     transition: transform 0.2s;
 }
-.entry h3 .org-logo:hover { transform: scale(1.15); }
+.entry h3 .org-link:hover .org-logo { transform: scale(1.15); }
 .entry h3 .org-logo img { width: 100%; height: 100%; display: block; }
-.entry h3 .org-logo.emoji span { margin: 0; font-size: 1.05em; line-height: 1; color: initial; }
+.entry h3 .org-logo.emoji { font-size: 1.05em; line-height: 1; color: initial; }
 .entry a {
     color: inherit;
     text-decoration: underline;
