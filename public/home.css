@@ -359,7 +359,9 @@ footer {
 
 @media (max-width: 680px) {
     body { padding: 1rem 0.75rem; }
-    .card { padding: 3.5rem 1.4rem 2rem; border-radius: 16px; }
+    .card { padding: 1.5rem 1.4rem 2rem; border-radius: 16px; }
+    /* Blog + theme toggle sit centred above the name instead of in the corner */
+    .toolbar { position: static; justify-content: center; margin-bottom: 1.25rem; }
     .profile { gap: 0.75rem; }
     .profile h1 { font-size: 2rem; }
     .hero-seal { width: 4.5rem; height: 4.5rem; }
