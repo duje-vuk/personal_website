@@ -213,7 +213,7 @@ h2 {
     font-size: 1.05rem;
     line-height: 1.35;
 }
-.entry h3 span { margin-left: auto; text-align: right; font-weight: 400; color: var(--muted); }
+.entry h3 > span { margin-left: auto; text-align: right; font-weight: 400; font-size: 0.85em; white-space: nowrap; color: var(--muted); }
 .entry h3 .org { display: inline-flex; align-items: center; }
 .entry h3 .org-link { display: inline-flex; align-items: center; text-decoration: none; }
 .entry h3 .org span { margin: 0; }
@@ -425,6 +425,15 @@ footer {
     h2 { font-size: 1.15rem; margin-bottom: 0.55rem; }
     .prose, .entry p { font-size: 0.95rem; line-height: 1.5; }
     .entry + .entry { margin-top: 0.8rem; }
+    .entry h3 { flex-wrap: nowrap; } /* org stays on the title's line; long titles wrap in place */
+
+    /* Left column fills its height via spacing, not bigger text.
+       script.js sets --s (0 = normal); text size never changes. */
+    .col-left section { padding-bottom: calc(1rem + var(--s, 0) * 0.9rem); margin-bottom: calc(1rem + var(--s, 0) * 0.9rem); }
+    .col-left section:last-of-type { padding-bottom: 0; margin-bottom: 0; }
+    .col-left .prose, .col-left .entry p { line-height: min(1.5 + var(--s, 0) * 0.15, 1.7); }
+    .col-left .entry + .entry { margin-top: calc(0.8rem + var(--s, 0) * 0.6rem); }
+    .col-left .entry .meta { margin-bottom: calc(var(--s, 0) * 0.15rem); }
     .entry h3 { font-size: 0.98rem; }
     .entry .meta { font-size: 0.82rem; }
 
