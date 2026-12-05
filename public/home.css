@@ -429,7 +429,8 @@ footer {
 
     /* Left column fills its height via spacing, not bigger text.
        script.js sets --s (0 = normal); text size never changes. */
-    .col-left section { padding-bottom: calc(1rem + var(--s, 0) * 0.9rem); margin-bottom: calc(1rem + var(--s, 0) * 0.9rem); }
+    /* extra space goes above each divider, so headings hug the divider above them */
+    .col-left section { padding-bottom: calc(1rem + var(--s, 0) * 1.8rem); margin-bottom: 0.85rem; }
     .col-left section:last-of-type { padding-bottom: 0; margin-bottom: 0; }
     .col-left .prose, .col-left .entry p { line-height: min(1.5 + var(--s, 0) * 0.15, 1.7); }
     .col-left .entry + .entry { margin-top: calc(0.8rem + var(--s, 0) * 0.6rem); }
