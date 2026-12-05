@@ -241,9 +241,18 @@ h2 {
     flex-wrap: wrap;
     gap: 0.5rem;
 }
+.tags .ico {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+    fill: currentColor;
+}
 .tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
     padding: 0.3rem 0.85rem;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--tag-bg);
     color: var(--tag-text);
     font-size: 0.88rem;
