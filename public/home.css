@@ -248,6 +248,25 @@ h2 {
 .entry p:last-child { margin-top: 0.3rem; }
 .entry .meta:last-child { margin-top: 0; }
 
+/* Certifications: compact two-column grid, name over issuer · date */
+.certs {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem 1.25rem;
+}
+.certs li { display: flex; flex-direction: column; font-size: 0.92rem; line-height: 1.3; }
+.certs a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.2em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+}
+.certs a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.certs span { font-size: 0.85em; color: var(--muted); }
+
 /* Skill groups */
 .skill-group + .skill-group { margin-top: 0.9rem; }
 .skill-group h3 {
@@ -424,6 +443,8 @@ footer {
 
     h2 { font-size: 1.15rem; margin-bottom: 0.55rem; }
     .prose, .entry p { font-size: 0.95rem; line-height: 1.5; }
+    .certs { gap: 0.35rem 1.25rem; }
+    .certs li { font-size: 0.85rem; line-height: 1.25; }
     .entry + .entry { margin-top: 0.8rem; }
     .entry h3 { flex-wrap: nowrap; } /* org stays on the title's line; long titles wrap in place */
 
@@ -503,6 +524,7 @@ html.no-fit .columns { overflow: visible; }
 #about      { --d: 1.3s; }
 #experience { --d: 2.4s; }
 #education  { --d: 4.6s; }
+#certifications { --d: 5s; }
 #skills     { --d: 5.5s; }
 #projects   { --d: 7.2s; }
 #contact    { --d: 8.6s; }
