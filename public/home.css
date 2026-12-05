@@ -187,23 +187,20 @@ h2 {
 .cv-button {
     flex-shrink: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 5.5rem;
     height: 5.5rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--tile-bg);
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 1.5rem;
-    letter-spacing: 0.04em;
     text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
+    transition: transform 0.25s;
 }
-.cv-button:hover { border-color: var(--accent); background: var(--tag-bg); }
-.cv-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cv-button:hover { transform: translateY(-3px) rotate(-3deg); }
+.cv-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.cv-doc { width: 4.2rem; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25)); }
+.cv-paper { fill: var(--accent); }
+.cv-fold { fill: var(--card-bg); opacity: 0.35; }
+.cv-text { fill: var(--card-bg); font: 700 17px 'Satoshi', system-ui, sans-serif; letter-spacing: 0.5px; }
+.cv-line { fill: var(--card-bg); opacity: 0.3; }
 
 /* Entries (experience, education) */
 .entry + .entry { margin-top: 1.4rem; }
