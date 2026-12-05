@@ -76,7 +76,7 @@
             '</div>' +
             '<h1>' + post.title + '</h1>' +
             '<div class="post-actions">' +
-                '<button class="share-btn" id="share-btn">Share</button>' +
+                '<button class="share-btn" id="share-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 12-7-7v4C7 10 4 15 3 20c2.5-3.5 6-5.1 11-5.1V19z"/></svg><span class="share-label">Share</span></button>' +
             '</div>';
 
         // Body
@@ -124,11 +124,12 @@
 
         // Share button
         var shareBtn = document.getElementById('share-btn');
+        var shareLabel = shareBtn.querySelector('.share-label');
         shareBtn.addEventListener('click', function () {
             navigator.clipboard.writeText(window.location.href).then(function () {
-                shareBtn.textContent = 'Copied!';
+                shareLabel.textContent = 'Copied!';
                 setTimeout(function () {
-                    shareBtn.textContent = 'Share';
+                    shareLabel.textContent = 'Share';
                 }, 2000);
             });
         });

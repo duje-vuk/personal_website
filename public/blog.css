@@ -119,7 +119,6 @@ a { color: var(--accent); }
     height: 4.5rem;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--seal-ring);
 }
 .masthead h1 {
     font-size: 2.4rem;
@@ -244,6 +243,8 @@ a { color: var(--accent); }
     cursor: pointer;
     transition: border-color 0.2s, background 0.2s;
 }
+.share-btn { display: inline-flex; align-items: center; gap: 0.4em; }
+.share-btn svg { width: 1.1em; height: 1.1em; fill: currentColor; flex-shrink: 0; }
 .share-btn:hover { border-color: var(--accent); background: var(--tag-bg); }
 
 .post-body-content { max-width: 68ch; margin: 1.75rem 0 0; font-size: 1.02rem; line-height: 1.75; }
