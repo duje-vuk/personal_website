@@ -404,13 +404,8 @@ footer {
         column-gap: 3.5rem;
         overflow: hidden;
     }
-    /* Each column fills the full height: spare space goes between sections */
-    .col {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        min-height: 0;
-    }
+    /* Two independent columns; script.js scales the left one to fill its height */
+    .col { min-height: 0; }
     .col-right { position: relative; }
     .col-right::before {
         content: "";

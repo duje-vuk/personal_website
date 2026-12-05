@@ -30,6 +30,8 @@
     function fit() {
         root.style.fontSize = '';
         root.classList.remove('no-fit');
+        var leftCol = document.querySelector('.col-left');
+        if (leftCol) leftCol.style.zoom = '';
         if (!mq.matches) return;
         var size = parseFloat(getComputedStyle(root).fontSize);
         while (overflowing() && size > MIN) {
@@ -39,7 +41,22 @@
         if (overflowing()) {
             root.style.fontSize = '';
             root.classList.add('no-fit');
+            return;
         }
+        fillLeft();
+    }
+
+    // Grow the left column (zoom) until it fills its height without overflowing
+    function fillLeft() {
+        var left = document.querySelector('.col-left');
+        if (!left) return;
+        var lo = 1, hi = 1.6;
+        for (var i = 0; i < 12; i++) {
+            var mid = (lo + hi) / 2;
+            left.style.zoom = mid;
+            if (left.scrollHeight > left.clientHeight + 1 || cols.scrollWidth > cols.clientWidth + 1) hi = mid; else lo = mid;
+        }
+        left.style.zoom = lo;
     }
 
     var t;
