@@ -405,6 +405,7 @@ footer {
     }
 
     .entry, .tags, .project, .contact, .prose { break-inside: avoid; }
+    #skills { break-before: column; } /* right column always starts with Skills */
     h2, .section-note { break-after: avoid; }
     .cv-button { position: relative; top: -0.1rem; } /* equal gap to the divider above and below */
 
