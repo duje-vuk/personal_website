@@ -401,7 +401,7 @@ footer {
         column-gap: 3.5rem;
         overflow: hidden;
     }
-    /* Two independent columns; script.js scales the left one to fill its height */
+    /* Two independent columns: left = About/Experience/Education, right = Skills/Projects/Contact */
     .col { min-height: 0; }
     .col-right { position: relative; }
     .col-right::before {
@@ -427,14 +427,6 @@ footer {
     .entry + .entry { margin-top: 0.8rem; }
     .entry h3 { flex-wrap: nowrap; } /* org stays on the title's line; long titles wrap in place */
 
-    /* Left column fills its height via spacing, not bigger text.
-       script.js sets --s (0 = normal); text size never changes. */
-    /* extra space goes above each divider, so headings hug the divider above them */
-    .col-left section { padding-bottom: calc(1rem + var(--s, 0) * 1.8rem); margin-bottom: 0.85rem; }
-    .col-left section:last-of-type { padding-bottom: 0; margin-bottom: 0; }
-    .col-left .prose, .col-left .entry p { line-height: min(1.5 + var(--s, 0) * 0.15, 1.7); }
-    .col-left .entry + .entry { margin-top: calc(0.8rem + var(--s, 0) * 0.6rem); }
-    .col-left .entry .meta { margin-bottom: calc(var(--s, 0) * 0.15rem); }
     .entry h3 { font-size: 0.98rem; }
     .entry .meta { font-size: 0.82rem; }
 
