@@ -16,7 +16,7 @@
 
 // ── Desktop: shrink type until the page fits one screen ──
 (function () {
-    var mq = window.matchMedia('(min-width: 1000px) and (min-height: 600px)');
+    var mq = window.matchMedia('(min-width: 1250px) and (min-height: 750px)');
     var root = document.documentElement;
     var cols = document.querySelector('.columns');
     if (!cols) return;

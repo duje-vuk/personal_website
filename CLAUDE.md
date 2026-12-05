@@ -13,7 +13,7 @@ Personal portfolio website for Duje Vukovac. Static site served via Express with
   - **`home.css`** — Styles for `index.html` only; theme tokens on `:root` / `[data-theme="light"]`
   - **`blog.css`** — Self-contained styles for `blog.html` and `blog-post.html` (same card design and theme tokens as `home.css`)
   - **`style.css`** — Styles for the 404 page only (old nav/waves design)
-  - **`script.js`** — Theme toggle for `index.html`; on desktop (≥1000×600) shrinks root font-size until the page fits one screen, else adds `.no-fit` to allow scrolling
+  - **`script.js`** — Theme toggle for `index.html`; on desktop (≥1250×750) shrinks root font-size until the page fits one screen, else adds `.no-fit` to allow scrolling. Desktop `body` has `zoom: 1.25` so 100% browser zoom looks like 125%
   - Desktop layout: no scroll, masthead + two newspaper columns (`.columns`, CSS multi-column). Mobile: single scrolling card
   - **`404.html`** — Custom 404 page
   - **`404.js`** — Theme toggle and hamburger menu for 404 page (external to comply with CSP)
