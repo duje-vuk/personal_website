@@ -329,10 +329,17 @@ h2 {
 .pi-fill { fill: var(--accent); }
 .pi-detail { fill: var(--card-bg); }
 .pi-soft { opacity: 0.45; }
+.pi-back { opacity: 0.55; }
+.pi-faint { opacity: 0.12; }
 .pi-stroke { fill: none; stroke: var(--card-bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.pi-nucleolus { opacity: 0.85; }
-.project h3 { font-size: 1.05rem; color: var(--accent); }
-.project p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+.pi-arm { stroke: var(--accent); stroke-linecap: round; }
+.pi-squiggle { fill: none; stroke: var(--card-bg); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.4; }
+.pi-ray { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.pi-ring-gap { fill: var(--card-bg); }
+.pi-ring { fill: var(--card-bg); stroke: var(--accent); stroke-width: 3.2; }
+.pi-handle { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.project h3 { font-size: 1.05rem; color: var(--text); }
+.project p { font-size: 0.9rem; color: var(--text); line-height: 1.5; }
 .project .stack { margin-top: auto; padding-top: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
 
 /* Contact */
