@@ -307,7 +307,7 @@ h2 {
 
 .projects {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
 }
 
@@ -324,7 +324,13 @@ h2 {
     transition: border-color 0.2s, background 0.2s;
 }
 .project:hover { border-color: var(--accent); background: var(--tag-bg); }
-.project .emoji { font-size: 1.8rem; line-height: 1; }
+.project .proj-icon { width: 2.6rem; height: 2.6rem; display: block; filter: drop-shadow(0 4px 7px rgba(0,0,0,0.22)); transition: transform 0.25s ease; }
+.project:hover .proj-icon { transform: translateY(-2px) rotate(-4deg); }
+.pi-fill { fill: var(--accent); }
+.pi-detail { fill: var(--card-bg); }
+.pi-soft { opacity: 0.45; }
+.pi-stroke { fill: none; stroke: var(--card-bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pi-nucleolus { opacity: 0.85; }
 .project h3 { font-size: 1.05rem; color: var(--accent); }
 .project p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
 .project .stack { margin-top: auto; padding-top: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
@@ -464,17 +470,20 @@ footer {
 
     .section-note { margin: -0.3rem 0 0.7rem; font-size: 0.88rem; }
 
-    /* Projects become compact rows */
-    .projects { grid-template-columns: 1fr; gap: 0.55rem; }
+    /* Projects become a compact 2×2 square */
+    .projects { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
     .project {
         display: grid;
         grid-template-columns: auto 1fr;
-        column-gap: 0.85rem;
-        row-gap: 0.1rem;
-        padding: 0.65rem 0.9rem;
+        grid-template-rows: auto 1fr auto;
+        column-gap: 0.6rem;
+        row-gap: 0.25rem;
+        padding: 0.6rem 0.75rem;
         border-radius: 10px;
     }
-    .project .emoji { grid-row: span 3; font-size: 1.5rem; align-self: center; }
+    .project .proj-icon { width: 1.9rem; height: 1.9rem; align-self: center; }
+    .project h3 { align-self: center; font-size: 0.95rem; line-height: 1.2; }
+    .project p, .project .stack { grid-column: 1 / -1; }
     .project p { font-size: 0.85rem; line-height: 1.4; }
     .project .stack { padding-top: 0; font-size: 0.75rem; }
 
@@ -556,7 +565,7 @@ html.no-fit .columns { overflow: visible; }
 
 #experience .entry:nth-of-type(2), .skill-group:nth-of-type(2), .project:nth-of-type(2), .contact-row a:nth-of-type(2) { --i: 1; }
 #experience .entry:nth-of-type(3), .skill-group:nth-of-type(3), .project:nth-of-type(3), .contact-row a:nth-of-type(3) { --i: 2; }
-#experience .entry:nth-of-type(4), .skill-group:nth-of-type(4) { --i: 3; }
+#experience .entry:nth-of-type(4), .skill-group:nth-of-type(4), .project:nth-of-type(4) { --i: 3; }
 
 @media (prefers-reduced-motion: reduce) {
     .card, .card *, .card *::after { animation: none !important; }

@@ -9,7 +9,7 @@ Personal portfolio website for Duje Vukovac. Static site served via Express with
 ## Project Structure
 
 - **`public/`** — All frontend files (served by Express static)
-  - **`index.html`** — Main page: single-column CV card (seal header, about, experience, education, skills, 3 project tiles, contact); desktop flows sections through two balanced CSS columns (`.columns`)
+  - **`index.html`** — Main page: single-column CV card (seal header, about, experience, education, skills, 4 project tiles in a 2×2 grid with salmon SVG icons styled like the CV icon, contact); desktop flows sections through two balanced CSS columns (`.columns`)
   - **`home.css`** — Styles for `index.html` only; theme tokens on `:root` / `[data-theme="light"]`
   - **`blog.css`** — Self-contained styles for `blog.html` and `blog-post.html` (same card design and theme tokens as `home.css`)
   - **`style.css`** — Styles for the 404 page only (old nav/waves design)
@@ -19,6 +19,7 @@ Personal portfolio website for Duje Vukovac. Static site served via Express with
   - **`404.js`** — Theme toggle and hamburger menu for 404 page (external to comply with CSP)
   - **`seal.png`** — Logo image; the hero seal links to `CV.pdf`
   - **`CV.pdf`** — Resume PDF
+  - **`cancer-dataset-project/`** — Cancer Data Finder NL app, served at `/cancer-dataset-project/` and linked from the Projects grid
 - **`server.js`** — Express 5: Helmet security headers, serves `public/`, 404 fallback
 - **`CV.tex`** — Resume LaTeX source (not served publicly)
 - **`.gitignore`** — Excludes `node_modules/`, `.env`, `*.log`
