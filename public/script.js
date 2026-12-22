@@ -50,3 +50,25 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     fit();
 })();
+
+// ── Project videos: play only while visible, never with reduced motion ──
+(function () {
+    var videos = document.querySelectorAll('video.proj-media');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+        videos.forEach(function (video) {
+            video.removeAttribute('autoplay');
+            video.pause();
+            video.load(); // back to the poster frame
+        });
+        return;
+    }
+    if (!('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.play().catch(function () {});
+            else entry.target.pause();
+        });
+    }, { threshold: 0.2 });
+    videos.forEach(function (video) { observer.observe(video); });
+})();

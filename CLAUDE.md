@@ -19,6 +19,7 @@ Personal portfolio website for Duje Vukovac. Static site served via Express with
   - **`404.js`** — Theme toggle and hamburger menu for 404 page (external to comply with CSP)
   - **`seal.png`** — Logo image; the hero seal links to `CV.pdf`
   - **`CV.pdf`** — Resume PDF
+  - **`videos/`** — 30 s silent walkthrough loops (`.mp4`, 1280×720) and poster frames (`.jpg`) for the project tiles; `script.js` plays them only while visible and never with reduced motion
   - **`cancer-dataset-project/`** — Cancer Data Finder NL app, served at `/cancer-dataset-project/` and linked from the Projects grid
 - **`server.js`** — Express 5: Helmet security headers, serves `public/`, 404 fallback
 - **`CV.tex`** — Resume LaTeX source (not served publicly)
