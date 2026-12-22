@@ -335,7 +335,7 @@ h2 {
 .project p { font-size: 0.9rem; color: var(--text); line-height: 1.5; }
 .project .stack { margin-top: auto; padding-top: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
 
-/* Walkthrough video (or illustration) under each project's text */
+/* Walkthrough video under each project's text */
 .proj-media {
     display: block;
     width: 100%;
@@ -345,8 +345,6 @@ h2 {
     border-radius: 8px;
     background: #00213A;
 }
-.proj-art { display: grid; place-items: center; background: var(--tag-bg); }
-.proj-art svg { height: 62%; }
 
 /* Contact */
 .contact { text-align: center; }
