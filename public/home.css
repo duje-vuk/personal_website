@@ -202,7 +202,9 @@ h2 {
 .entry + .entry { margin-top: 1.4rem; }
 .entry h3 { font-size: 1.05rem; line-height: 1.35; }
 .meta .org { font-weight: 700; }
-.meta .sep { margin: 0 0.5em; }
+/* Organisation left, dates flush with the column's right edge */
+#experience .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+.meta .date { white-space: nowrap; }
 .entry .org-link { display: inline-flex; align-items: center; text-decoration: none; }
 .org-name {
     text-decoration: underline;
@@ -335,7 +337,6 @@ h2 {
 
 /* Contact */
 .contact { text-align: center; }
-.contact h2 { margin-bottom: 0.75rem; }
 .contact-row {
     display: flex;
     flex-wrap: wrap;
@@ -371,7 +372,7 @@ footer {
     .hero-seal { width: 4.5rem; height: 4.5rem; }
     .projects { grid-template-columns: 1fr; }
     /* Dates drop to their own line instead of breaking mid-range */
-    .meta .sep { display: none; }
+    #experience .meta { display: block; }
     .meta .date { display: block; }
 }
 
@@ -442,7 +443,14 @@ footer {
         border-bottom: 1px solid var(--line);
     }
     .col section:last-of-type { border-bottom: 0; }
-    .col section { border-bottom: 0; padding-bottom: 0; }
+    /* Vertical rule between the two columns */
+    .col-right { position: relative; }
+    .col-right::before {
+        content: "";
+        position: absolute;
+        top: 0; bottom: 0; left: -1.75rem;
+        border-left: 1px solid var(--line);
+    }
 
     section {
         padding: 0 0 1rem;
@@ -487,9 +495,6 @@ footer {
     .project p { font-size: 0.85rem; line-height: 1.4; }
     .project .stack { padding-top: 0; font-size: 0.75rem; }
 
-    /* Contact: one slim row, heading beside the links */
-    .contact { display: flex; align-items: center; justify-content: center; gap: 2.75rem; }
-    .contact h2 { margin-bottom: 0; }
     .contact-row { gap: 0.5rem 2.25rem; font-size: 1rem; }
     .contact-row a { gap: 0.6rem; }
     .contact-row svg { width: 1.4em; height: 1.4em; }
