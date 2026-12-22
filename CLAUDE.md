@@ -9,12 +9,12 @@ Personal portfolio website for Duje Vukovac. Static site served via Express with
 ## Project Structure
 
 - **`public/`** — All frontend files (served by Express static)
-  - **`index.html`** — Main page: single-column CV card (seal header, about, experience, education, skills, 4 project tiles in a 2×2 grid with salmon SVG icons styled like the CV icon, contact); desktop flows sections through two balanced CSS columns (`.columns`)
+  - **`index.html`** — Main page: CV card (seal header, centred intro with CV icon, experience timeline, education, skills as plain text lists, certifications, 4 project tiles in a 2×2 grid with salmon SVG icons styled like the CV icon, contact)
   - **`home.css`** — Styles for `index.html` only; theme tokens on `:root` / `[data-theme="light"]`
   - **`blog.css`** — Self-contained styles for `blog.html` and `blog-post.html` (same card design and theme tokens as `home.css`)
   - **`style.css`** — Styles for the 404 page only (old nav/waves design)
   - **`script.js`** — Theme toggle for `index.html`; on desktop (≥1250×750) shrinks root font-size until the page fits one screen, else adds `.no-fit` to allow scrolling. Desktop `body` has `zoom: 1.25` so 100% browser zoom looks like 125%
-  - Desktop layout: no scroll, masthead + two newspaper columns (`.columns`, CSS multi-column). Mobile: single scrolling card
+  - Desktop layout: masthead, intro, `.split` grid (experience + education left, skills + certifications right), then full-width projects and contact, all inside `.columns`; scrolls when it can't fit one screen. Mobile: single scrolling card
   - **`404.html`** — Custom 404 page
   - **`404.js`** — Theme toggle and hamburger menu for 404 page (external to comply with CSP)
   - **`seal.png`** — Logo image; the hero seal links to `CV.pdf`

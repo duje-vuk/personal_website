@@ -1,4 +1,4 @@
-/* ── Home page: single-column CV card ── */
+/* ── Home page: CV card ── */
 :root {
     --page-bg: #FAC7B4;
     --card-bg: #00213A;
@@ -162,7 +162,7 @@ section {
     border-bottom: 1px solid var(--line);
 }
 section:last-of-type { border-bottom: 0; }
-.col-left section:last-of-type { border-bottom: 1px solid var(--line); }
+.col section:last-of-type { border-bottom: 1px solid var(--line); }
 
 h2 {
     font-size: 1.35rem;
@@ -170,20 +170,16 @@ h2 {
     margin-bottom: 1rem;
 }
 
-.prose { max-width: 62ch; }
-
-/* About + square CV button */
-/* Heading + text on the left, CV button centred vertically across the whole section */
+/* Intro: headline, tagline, CV icon, all centred */
 #about {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    text-align: center;
 }
-#about h2 { grid-column: 1; }
-.about-row { display: contents; }
-.about-row .prose { grid-column: 1; }
-.cv-button { grid-column: 2; grid-row: 1 / 3; }
+#about h2 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.4rem; color: var(--text); text-wrap: balance; }
+.tagline { font-size: 1.1rem; color: var(--muted); }
+#about .cv-button { margin-top: 0.75rem; }
 .cv-button {
     flex-shrink: 0;
     display: flex;
@@ -204,27 +200,18 @@ h2 {
 
 /* Entries (experience, education) */
 .entry + .entry { margin-top: 1.4rem; }
-.entry h3 {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0 1rem;
-    font-size: 1.05rem;
-    line-height: 1.35;
-}
-.entry h3 > span { margin-left: auto; text-align: right; font-weight: 400; font-size: 0.85em; white-space: nowrap; color: var(--muted); }
-.entry h3 .org { display: inline-flex; align-items: center; }
-.entry h3 .org-link { display: inline-flex; align-items: center; text-decoration: none; }
-.entry h3 .org span { margin: 0; }
-.entry h3 .org-name {
+.entry h3 { font-size: 1.05rem; line-height: 1.35; }
+.meta .org { font-weight: 700; }
+.meta .sep { margin: 0 0.5em; }
+.entry .org-link { display: inline-flex; align-items: center; text-decoration: none; }
+.org-name {
     text-decoration: underline;
     text-decoration-color: var(--line);
     text-underline-offset: 0.2em;
     transition: text-decoration-color 0.2s;
 }
-.entry h3 .org-link:hover .org-name { text-decoration-color: var(--accent); }
-.entry h3 .org .org-logo {
+.org-link:hover .org-name { text-decoration-color: var(--accent); }
+.org-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -233,9 +220,35 @@ h2 {
     margin-left: 0.4em;
     transition: transform 0.2s;
 }
-.entry h3 .org-link:hover .org-logo { transform: scale(1.15); }
-.entry h3 .org-logo img { width: 100%; height: 100%; display: block; }
-.entry h3 .org-logo.emoji { font-size: 1.05em; line-height: 1; color: initial; }
+.org-link:hover .org-logo { transform: scale(1.15); }
+.org-logo img { width: 100%; height: 100%; display: block; }
+.org-logo.emoji { font-size: 1.05em; line-height: 1; color: initial; }
+
+/* Experience timeline: each dot is centred on its job title's first line */
+#experience { --title: 1.05rem; --gap: 1.4rem; --dot: 0.7rem; --mid: calc(var(--title) * 1.35 / 2); }
+#experience .entry { position: relative; padding-left: 2rem; }
+#experience .entry h3 { font-size: var(--title); }
+#experience .entry + .entry { margin-top: var(--gap); }
+#experience .entry::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(var(--mid) - var(--dot) / 2);
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--accent);
+}
+#experience .entry:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--dot) / 2 - 1px);
+    top: var(--mid);
+    bottom: calc(-1 * (var(--gap) + var(--mid)));
+    width: 2px;
+    background: var(--accent);
+    opacity: 0.7;
+}
 .entry a {
     color: inherit;
     text-decoration: underline;
@@ -278,29 +291,7 @@ h2 {
     margin-bottom: 0.4rem;
 }
 
-/* Tags */
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-.tags .ico {
-    width: 1.15em;
-    height: 1.15em;
-    flex-shrink: 0;
-    fill: currentColor;
-}
-.tags span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    padding: 0.3rem 0.85rem;
-    border-radius: 0;
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    font-size: 0.88rem;
-    font-weight: 700;
-}
+.skill-group p { font-size: 1rem; line-height: 1.5; }
 
 /* Projects */
 .section-note { color: var(--muted); font-size: 0.95rem; margin: -0.5rem 0 1.25rem; }
@@ -379,6 +370,9 @@ footer {
     .profile h1 { font-size: 2rem; }
     .hero-seal { width: 4.5rem; height: 4.5rem; }
     .projects { grid-template-columns: 1fr; }
+    /* Dates drop to their own line instead of breaking mid-range */
+    .meta .sep { display: none; }
+    .meta .date { display: block; }
 }
 
 /* ── Desktop: one screen, no scroll, newspaper columns ── */
@@ -428,31 +422,27 @@ footer {
     .profile .affiliation { margin-top: 0.1rem; font-size: 0.9rem; }
     .hero-seal { width: 6.5rem; height: 6.5rem; }
 
-    /* Body flows like a newspaper: two balanced columns */
+    /* Body: intro, then Experience | Skills, then Projects, then Contact */
     .columns {
         flex: 1;
         min-height: 0;
         margin-top: 1.25rem;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: minmax(0, 1fr);
-        column-gap: 3.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         overflow: hidden;
     }
-    /* Two independent columns: left = About/Experience/Education, right = Skills/Projects/Contact */
-    .col { min-height: 0; }
-    .col-right { position: relative; }
-    .col-right::before {
-        content: "";
-        position: absolute;
-        top: 0; bottom: 0; left: -1.75rem;
-        border-left: 1px solid var(--line);
+    .columns > * { flex-shrink: 0; }
+    .split {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        column-gap: 3.5rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--line);
     }
-    .col-left section:last-of-type { border-bottom: 0; }
-
-    .entry, .tags, .project, .contact, .prose { break-inside: avoid; }
-    h2, .section-note { break-after: avoid; }
-    .cv-button { position: relative; top: -0.1rem; } /* equal gap to the divider above and below */
+    .col section:last-of-type { border-bottom: 0; }
+    .col section { border-bottom: 0; padding-bottom: 0; }
 
     section {
         padding: 0 0 1rem;
@@ -461,23 +451,26 @@ footer {
     section:last-of-type { margin-bottom: 0; padding-bottom: 0; }
 
     h2 { font-size: 1.15rem; margin-bottom: 0.55rem; }
-    .prose, .entry p { font-size: 0.95rem; line-height: 1.5; }
+    #about h2 { font-size: 1.75rem; margin-bottom: 0.2rem; }
+    .tagline { font-size: 1.1rem; }
+    #about .cv-button { margin-top: 0.5rem; width: 3.4rem; height: 4rem; }
+    .cv-doc { width: 3.1rem; }
+    #experience { --title: 1rem; --gap: 0.8rem; }
+    .entry p { font-size: 0.95rem; line-height: 1.5; }
     .certs { gap: 0.35rem 1.25rem; }
     .certs li { font-size: 0.85rem; line-height: 1.25; }
     .entry + .entry { margin-top: 0.8rem; }
-    .entry h3 { flex-wrap: nowrap; } /* org stays on the title's line; long titles wrap in place */
 
     .entry h3 { font-size: 0.98rem; }
     .entry .meta { font-size: 0.82rem; }
 
     .skill-group + .skill-group { margin-top: 0.6rem; }
     .skill-group h3 { font-size: 0.72rem; margin-bottom: 0.3rem; }
-    .tags { gap: 0.4rem; }
-    .tags span { font-size: 0.8rem; padding: 0.2rem 0.7rem; }
+    .skill-group p { font-size: 0.95rem; }
 
     .section-note { margin: -0.3rem 0 0.7rem; font-size: 0.88rem; }
 
-    /* Projects become a compact 2×2 square */
+    /* Projects become a compact 2×2 grid */
     .projects { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
     .project {
         display: grid;
@@ -494,11 +487,10 @@ footer {
     .project p { font-size: 0.85rem; line-height: 1.4; }
     .project .stack { padding-top: 0; font-size: 0.75rem; }
 
-    .contact h2 { font-size: 1.4rem; margin-bottom: 1.1rem; }
-    /* Contact takes the right column's leftover space and sits centred in it */
-    .col-right { display: flex; flex-direction: column; }
-    .col-right .contact { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-    .contact-row { gap: 0.9rem 2.75rem; font-size: 1.15rem; }
+    /* Contact: one slim row, heading beside the links */
+    .contact { display: flex; align-items: center; justify-content: center; gap: 2.75rem; }
+    .contact h2 { margin-bottom: 0; }
+    .contact-row { gap: 0.5rem 2.25rem; font-size: 1rem; }
     .contact-row a { gap: 0.6rem; }
     .contact-row svg { width: 1.4em; height: 1.4em; }
 }
@@ -509,8 +501,8 @@ html.no-fit .card { height: auto; }
 html.no-fit .columns { overflow: visible; }
 
 /* ── Page-load entrance: slow, reading-order reveal ──
-   Order: header → About (+CV) → Experience (entry by entry) → Education
-          → Skills (group by group) → Projects (tile by tile) → Contact.
+   Order: header → Intro (+CV) → Experience (entry by entry) → Education
+          → Skills (group by group) → Certifications → Projects (tile by tile) → Contact.
    --t scales the whole timeline: 1 = default, 0.8 = faster, 1.2 = slower.
    fill-mode "backwards" only holds the start frame during the delay, so
    hover transforms work normally afterwards. No translate on body content:
@@ -551,8 +543,8 @@ html.no-fit .columns { overflow: visible; }
 #about      { --d: 1.3s; }
 #experience { --d: 2.4s; }
 #education  { --d: 4.6s; }
-#certifications { --d: 5s; }
-#skills     { --d: 5.5s; }
+#skills     { --d: 5s; }
+#certifications { --d: 6.6s; }
 #projects   { --d: 7.2s; }
 #contact    { --d: 8.6s; }
 
